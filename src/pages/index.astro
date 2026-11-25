@@ -10,6 +10,8 @@ export const prerender = true;
 
 const repoUrl = "https://github.com/Sumidoku/Sumidoku";
 const releasesUrl = `${repoUrl}/releases/latest`;
+const androidRepoUrl = "https://github.com/Sumidoku/Sumidoku-android";
+const androidReleasesUrl = `${androidRepoUrl}/releases/latest`;
 
 const composeFile = `services:
   sumidoku:
@@ -42,7 +44,7 @@ const libraryFeatures = [
 
 <BaseLayout
   title="Self-hosted manga server"
-  description="Sumidoku is a self-hosted manga server: Aidoku WASM and OPDS sources, a full library with reading progress and downloads, a REST API, shipped as a single binary or a Docker image."
+  description="Sumidoku is a self-hosted manga server: Aidoku WASM and OPDS sources, a full library with reading progress and downloads, a REST API, shipped as a single binary or a Docker image, with an official Android client for offline reading."
 >
   <div class="flex flex-col min-h-screen sm-landing">
     <Header />
@@ -170,11 +172,14 @@ const libraryFeatures = [
                 <span class="chip">Linux</span>
                 <span class="chip">macOS</span>
                 <span class="chip">Windows</span>
+                <span class="chip">Android</span>
               </div>
               <p class="sectionSub" style="margin-top: 1.2rem; font-size: 0.95rem;">
                 Prefer an app? The release also ships a portable Windows build
                 that sits in the notification area and opens the web UI on
-                click.
+                click, and the official <a href="/docs/android">Android
+                client</a> reads the same library on a phone or tablet —
+                offline downloads included.
               </p>
               <div class="ctaRow" style="margin-top: 2rem;">
                 <a class="btnPrimary" href={releasesUrl} target="_blank" rel="noopener">
@@ -196,7 +201,57 @@ const libraryFeatures = [
         </div>
       </section>
 
-      {/* 5. Migration */}
+      {/* 5. Android app */}
+      <section class="section">
+        <div class="container">
+          <div class="sectionCenter">
+            <p class="eyebrow">Android app</p>
+            <h2 class="sectionTitle">Your library, on your phone.</h2>
+            <p class="sectionSub">
+              The official Android client is a native Kotlin app over the same
+              REST API: browse and search every source, read in a paged,
+              webtoon or text reader, and take chapters offline with on-device
+              downloads.
+            </p>
+          </div>
+          <div class="miniGrid miniGridWide">
+            <div class="mini">
+              <Icon name="ph:device-mobile" class="w-[20px] h-[20px]" />
+              Kotlin &amp; Jetpack Compose
+            </div>
+            <div class="mini">
+              <Icon name="ph:airplane-tilt" class="w-[20px] h-[20px]" />
+              Offline reading
+            </div>
+            <div class="mini">
+              <Icon name="ph:download-simple" class="w-[20px] h-[20px]" />
+              Background downloads
+            </div>
+            <div class="mini">
+              <Icon name="ph:arrows-clockwise" class="w-[20px] h-[20px]" />
+              Chapter &amp; app update checks
+            </div>
+            <div class="mini">
+              <Icon name="ph:moon" class="w-[20px] h-[20px]" />
+              AMOLED black theme
+            </div>
+            <div class="mini">
+              <Icon name="ph:users-three" class="w-[20px] h-[20px]" />
+              Tracker sync
+            </div>
+          </div>
+          <div class="ctaRow" style="margin-top: 2rem; justify-content: center;">
+            <a class="btnPrimary" href={androidReleasesUrl} target="_blank" rel="noopener">
+              Download the APK <Icon name="ph:download-simple" class="w-4 h-4" />
+            </a>
+            <a class="btnGhost" href="/docs/android">
+              Android guide <Icon name="ph:arrow-right" class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Migration */}
       <section class="section">
         <div class="container">
           <div class="sectionCenter">
@@ -225,7 +280,7 @@ const libraryFeatures = [
         </div>
       </section>
 
-      {/* 6. Open source */}
+      {/* 7. Open source */}
       <section class="section">
         <div class="container">
           <div class="sectionCenter">
@@ -271,7 +326,7 @@ const libraryFeatures = [
         </div>
       </section>
 
-      {/* 7. Final CTA */}
+      {/* 8. Final CTA */}
       <section class="final">
         <div class="finalBg"></div>
         <div class="container">
@@ -285,7 +340,7 @@ const libraryFeatures = [
             </a>
           </div>
           <div class="finalMeta">
-            <span>Sumidoku for Docker, Linux, macOS and Windows</span>
+            <span>Sumidoku for Docker, Linux, macOS, Windows and Android</span>
             <span>Sources from any Aidoku-compatible repository</span>
           </div>
         </div>

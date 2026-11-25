@@ -1,0 +1,134 @@
+---
+title: "Android app"
+description: "Install the official Android client, connect it to a server, and read offline."
+sidebar:
+  order: 2
+---
+
+The official Android client runs Sumidoku on a phone or tablet: Kotlin and
+Jetpack Compose over the same REST API and SSE stream as the web UI.
+Sources, tracker pushes, library updates and the server-side download queue
+keep running on the server — the app is a native front end to them, plus
+what a browser cannot do: offline reading from device storage, background
+downloads and update checks, and hardware image decoding.
+
+The source code lives on GitHub:
+[Sumidoku/Sumidoku-android](https://github.com/Sumidoku/Sumidoku-android).
+It supports Android 8.0 (API 26) and newer.
+
+## Install
+
+GitHub releases are the only distribution channel. Every release carries
+`sumidoku-android-<version>.apk` and a matching `.sha256` file, attached to
+the [latest release](https://github.com/Sumidoku/Sumidoku-android/releases/latest).
+
+Verify the download, then install it over ADB:
+
+```sh
+sha256sum -c sumidoku-android-<version>.apk.sha256
+adb install sumidoku-android-<version>.apk
+```
+
+or sideload the APK on the device. The package is `org.sumidoku.android`.
+Updates are not installed automatically: the app compares its version with
+the latest release tag and announces a newer build, which you install the
+same way. Release APKs are signed with the keystore the release workflow is
+given; a release built without one ships debug-signed.
+
+## Connect to a server
+
+The client is a client, not a server: start Sumidoku first (see
+[Installation](/docs/installation)), then add it as a profile.
+
+- **Name and URL** — a label and the server's base URL, including scheme
+  and port.
+- **Credential** — either a long-lived API key, or the admin username and
+  password, which the app exchanges for the same 30-day session token the
+  web UI keeps in its cookie. When the server has authentication disabled,
+  leave both empty. See [Authentication](/docs/authentication).
+- **Mirrors** — optional additional base URLs, tried in order after the
+  primary one fails to connect.
+
+Before the profile is saved, the URL is probed with `GET /api/v1/version`,
+so a typo is rejected instead of producing an empty library. Profiles are
+independent: caches, downloads and preferences are namespaced per server,
+and any number can be added.
+
+## What the app covers
+
+- **Library** — a cover grid with categories and filter groups, five sort
+  orders, unread badges, batch selection, and a density that adapts to the
+  screen.
+- **Browse and sources** — sources grouped as on the server, one-tap
+  install from repositories, the server-rendered source home components,
+  schema-driven source settings, `.aix` import, the three login flows
+  (form, WebView cookie capture, OAuth redirect), and the built-in local
+  and OPDS sources.
+- **Search** — one source or all of them at once, the source's dynamic
+  filters, and results that stream in as the server finds them.
+- **Reader** — paged, webtoon and text modes; automatic text mode for prose
+  chapters with typeface, size and line-spacing controls; five tap zones,
+  four page-fit modes, background and brightness/grayscale/sepia filters,
+  double pages and wide-page splitting.
+- **Downloads** — the server's download queue driven live over SSE, plus
+  the on-device engine described below.
+- **Updates and history** — a live channel that resumes with
+  `Last-Event-ID` after a reconnect, a background check every six hours,
+  notifications for new chapters, and history.
+- **Metadata and trackers** — the metadata editor with per-field locks,
+  match preview and cover picker; tracker binding, sync with a pull
+  preview, and account binding through WebView OAuth.
+- **Migration and backups** — batch migration, JSON backup export and
+  import, restore from the server's scheduled backups, and Aidoku `.aib`
+  plus Mihon `.tachibk` import with a dry-run preview.
+- **Settings** — the server settings editor, categories, filter groups,
+  caches, API keys and password changes, incognito mode, themes (including
+  AMOLED black) and adaptive layouts.
+
+## Offline reading
+
+There are two kinds of download, and only one of them works without a
+network:
+
+- **Server queue** — chapters are fetched by the server and stay there.
+  The app shows their progress as the server reports it; reading still
+  needs a connection.
+- **Device downloads** — the app fetches a chapter as a CBZ, unpacks it
+  into local storage, and opens it without any network. Free space is
+  checked before a batch starts, and a batch interrupted by Android is
+  resumed by `WorkManager` instead of restarting.
+
+Reading progress is sent to the server with a short debounce; writes that
+fail while offline are queued and retried, so a chapter finished on a plane
+lands in the library once the app is back online.
+
+## Languages
+
+The interface is English by default, with Simplified (`values-zh-rCN`) and
+Traditional Chinese (`values-zh-rTW`) translations. It follows the system
+language.
+
+## Known limitations
+
+- Cleartext HTTP is enabled (`usesCleartextTraffic`), because a self-hosted
+  server on a local network is the common case. There is no per-host
+  network security config yet.
+- Button-style source settings from a source's schema render as plain rows.
+- No action clears a source's cache yet.
+- Deep links opened from a share sheet (a manga or a chapter) are not
+  parsed yet.
+- Settings use a single pane: no dual-pane layout and no foldable hinge
+  handling.
+
+## Building from source
+
+The build needs JDK 17 and Android SDK platform 37; `compileSdk` is 37,
+`minSdk` 26 and `targetSdk` 36.
+
+```sh
+./gradlew assembleDebug
+```
+
+The APK lands in `app/build/outputs/apk/debug/app-debug.apk`. Run the unit
+tests with `./gradlew test`. A release build reads its keystore from
+`KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
