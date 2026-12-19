@@ -489,6 +489,21 @@
   height: auto;
 }
 
+/* Theme-paired screenshots: BaseLayout sets data-mode="dark" before paint,
+   so swapping on display has no flash and follows the manual toggle. The
+   hidden image leaves the accessibility tree; lazy ones are not fetched. */
+.sm-landing .shotFrame img.shotDark {
+  display: none;
+}
+
+:root[data-mode="dark"] .sm-landing .shotFrame img.shotLight {
+  display: none;
+}
+
+:root[data-mode="dark"] .sm-landing .shotFrame img.shotDark {
+  display: block;
+}
+
 .sm-landing .heroShots {
   position: relative;
 }
@@ -503,6 +518,25 @@
   left: -4%;
   bottom: -9%;
   width: 36%;
+}
+
+.sm-landing .shotGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.8rem 1.4rem;
+  margin-top: 2.8rem;
+}
+
+.sm-landing .shotItem {
+  margin: 0;
+}
+
+.sm-landing .shotItem figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--sm-text-muted);
+  text-align: center;
 }
 
 /* ---------- stat blocks ---------- */
@@ -964,7 +998,8 @@
   .sm-landing .faqGrid,
   .sm-landing .statRow,
   .sm-landing .platformGrid,
-  .sm-landing .miniGrid {
+  .sm-landing .miniGrid,
+  .sm-landing .shotGrid {
     grid-template-columns: 1fr;
   }
 

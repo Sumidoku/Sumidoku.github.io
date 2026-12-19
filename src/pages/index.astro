@@ -40,6 +40,29 @@ const libraryFeatures = [
   { title: "Backup & migration", icon: "ph:shield-check" },
   { title: "Optional authentication", icon: "ph:lock" },
 ];
+
+const libraryShots = [
+  {
+    src: "/img/shots/manga-detail.webp",
+    alt: "Sumidoku manga detail page showing cover, metadata, categories, trackers and chapters with reading progress",
+    caption: "Manga detail — metadata, trackers and chapters",
+  },
+  {
+    src: "/img/shots/reader.webp",
+    alt: "Sumidoku reader showing a paged double-page right-to-left spread",
+    caption: "Reader — paged double-page spreads (RTL)",
+  },
+  {
+    src: "/img/shots/source-home.webp",
+    alt: "Sumidoku Local source home with continue reading, latest added and recently read rows",
+    caption: "Source home — continue reading and latest additions",
+  },
+  {
+    src: "/img/shots/history.webp",
+    alt: "Sumidoku history page listing recently read chapters grouped by title",
+    caption: "History — per-title reading log",
+  },
+];
 ---
 
 <BaseLayout
@@ -76,11 +99,20 @@ const libraryFeatures = [
             <div class="heroShots">
               <figure class="shotFrame shotMain">
                 <img
-                  src="/img/shots/library.png"
+                  class="shotLight"
+                  src="/img/shots/library.webp"
                   width="1200"
-                  height="675"
-                  alt="Sumidoku web UI showing the manga library with cover grid and category tabs"
+                  height="750"
+                  alt="Sumidoku web UI showing the manga library cover grid with category filters and unread badges"
                   fetchpriority="high"
+                  decoding="async"
+                />
+                <img
+                  class="shotDark"
+                  src="/img/shots/library-dark.webp"
+                  width="1200"
+                  height="750"
+                  alt="Sumidoku web UI showing the manga library cover grid with category filters and unread badges"
                   decoding="async"
                 />
               </figure>
@@ -95,10 +127,20 @@ const libraryFeatures = [
           <div class="split">
             <figure class="shotFrame">
               <img
-                src="/img/shots/source-repos.png"
+                class="shotLight"
+                src="/img/shots/source-repos.webp"
                 width="1200"
-                height="675"
-                alt="Sumidoku browse page listing Aidoku-compatible source repositories with language filters"
+                height="750"
+                alt="Sumidoku browse page showing the Aidoku Community Sources repository with language and rating filters"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="shotDark"
+                src="/img/shots/source-repos-dark.webp"
+                width="1200"
+                height="750"
+                alt="Sumidoku browse page showing the Aidoku Community Sources repository with language and rating filters"
                 loading="lazy"
                 decoding="async"
               />
@@ -149,6 +191,33 @@ const libraryFeatures = [
                 <Icon name={f.icon} class="w-[20px] h-[20px]" />
                 {f.title}
               </div>
+            ))}
+          </div>
+          <div class="shotGrid">
+            {libraryShots.map((shot) => (
+              <figure class="shotItem">
+                <div class="shotFrame">
+                  <img
+                    class="shotLight"
+                    src={shot.src}
+                    width="1200"
+                    height="750"
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    class="shotDark"
+                    src={shot.src.replace(/\.webp$/, "-dark.webp")}
+                    width="1200"
+                    height="750"
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
             ))}
           </div>
         </div>
