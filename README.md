@@ -28,8 +28,10 @@ build the site (`npm ci && npm run build`) and publish `dist/` to
 
 ## Content notes
 
-- Screenshots in `public/img/shots/` are copied from the main repository's
-  `docs/images/`; retake them when the web UI changes meaningfully.
+- Screenshots in `public/img/shots/` (`*.webp`, light theme) are copied from
+  the main repository's `docs/images/`; `*-dark.webp` are dark-theme captures
+  of the same views, shown when the site is in dark mode. Retake both when
+  the web UI changes meaningfully.
 - The logo in `public/img/logo.svg` comes from `webui/public/icon.svg` in the
   main repository.
 - Docs pages mirror the guides in the main repository's `docs/` directory;
